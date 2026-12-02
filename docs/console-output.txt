@@ -1,0 +1,34 @@
+COORDINATE SYSTEMS | correctness tests (radians)
+2D: Cartesian -> Polar -> Cartesian
+(  3.0,  4.0) -> (r= 5.0000, a= 0.9273) -> ( 3.0000, 4.0000) OK
+( -3.0,  4.0) -> (r= 5.0000, a= 2.2143) -> (-3.0000, 4.0000) OK
+( -3.0, -4.0) -> (r= 5.0000, a=-2.2143) -> (-3.0000,-4.0000) OK
+(  0.0,  0.0) -> (r= 0.0000, a= 0.0000) -> ( 0.0000, 0.0000) OK
+3D: Cartesian -> Spherical -> Cartesian
+( 1.0, 2.0, 3.0) -> (r= 3.742, a= 1.107, p= 0.641)
+                         -> (  1.0000,  2.0000,  3.0000) OK
+(-2.0,-3.0,-4.0) -> (r= 5.385, a=-2.159, p= 2.408)
+                         -> ( -2.0000, -3.0000, -4.0000) OK
+( 0.0, 0.0, 5.0) -> (r= 5.000, a= 0.000, p= 0.000)
+                         -> (  0.0000,  0.0000,  5.0000) OK
+( 0.0, 0.0, 0.0) -> (r= 0.000, a= 0.000, p= 0.000)
+                         -> (  0.0000,  0.0000,  0.0000) OK
+Reverse round-trip (polar and spherical): OK
+2D distances: Cartesian=5.000000 Polar=5.000000 OK
+3D distances: Cartesian=14.142136 Chord=14.142136 Arc=15.707963 OK
+Edge cases (origin, poles, same/opposite points, unequal radii): OK
+PASS: 36 numeric and validation checks; epsilon = 1e-09
+
+BENCHMARK: 100,000 pairs; 5 warm-ups; 9 measured runs
+Max discrepancy: 2D=2.339e-11; 3D chord=2.007e-11
+Method                  Median (ms)         Checksum
+2D Polar                     1.9613    72361662.3955
+  runs (ms): 1.9050 2.3164 2.3342 1.7624 2.7677 1.8353 1.9613 2.5281 1.8674
+2D Cartesian                 0.7380    72361662.3955
+  runs (ms): 1.1110 0.7380 1.0103 0.7247 0.5702 0.6066 0.7054 0.9643 0.7418
+3D Spherical chord           6.6398    66100211.8555
+  runs (ms): 6.6112 8.9349 6.6398 6.4559 7.8432 7.5611 7.0192 6.4108 6.5179
+3D Spherical arc             9.9236    78682096.3778
+  runs (ms): 10.0567 8.9890 11.6368 9.9566 9.7717 9.9236 8.9949 11.2168 9.6719
+3D Cartesian                 0.9533    66100211.8555
+  runs (ms): 0.9492 0.7893 0.8611 1.2927 0.7372 1.3809 0.9775 1.0344 0.9533
